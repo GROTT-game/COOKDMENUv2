@@ -1,151 +1,53 @@
-<p align="center">
-  <a href="#"><img src="Resources/GitHub/icon-transparent.png" width="250"></a><a href="#"><img src="Resources/GitHub/title.png" width="500"></a>
-</p>
+# COOKD MENU
+
+**A community-made Gorilla Tag mod menu fork focused on a clean, customizable interface.**
+
+COOKD MENU is a rebranded fork of [Nova Menu](https://github.com/HZMGTX/Nova), which builds on [Poison Menu](https://github.com/heycanihavethis/Poison) (formerly Seralyth Menu) and ii's Stupid Menu. This repository preserves those upstream credits and the original GPL-3.0 licensing.
+
+> This is an independent community project. It is not affiliated with, endorsed by, or sponsored by Another Axiom LLC. Use mods only where they are permitted and avoid disrupting other players or public matches.
+
+## Project status
+
+- **Current stage:** COOKD branding and interface theme pass.
+- **Base:** Nova Menu.
+- **License:** GNU General Public License v3.0 (see [LICENSE](LICENSE)).
+- **Build:** Source build requires a local Gorilla Tag installation and its game assemblies.
+
+## Building from source
+
+1. Install Visual Studio 2022 with the **.NET desktop development** workload.
+2. Clone this repository and open `NovaMenu.sln`.
+3. If Gorilla Tag is installed somewhere other than the paths detected in `Directory.Build.props`, set `GamePath` to your local game folder.
+4. Build the **Release** configuration.
+
+The project targets `.NET Standard 2.1`. Game and BepInEx references are resolved from the configured game installation, with the repository's `References` folders used as fallback references. A successful build should produce `COOKD Menu.dll` in the project's Release output directory. Confirm the output and review any build errors before installing it.
+
+## Installation
+
+For a BepInEx installation, place the built DLL in your Gorilla Tag `BepInEx/plugins` folder, then launch the game. Back up your existing mod setup before replacing files. Do not run two copies of the same menu at once.
+
+## COOKD interface
+
+The first pass uses a dark navy base, blue accents, readable contrast, and the existing menu's layout and customization options. More visual changes will be made without replacing upstream code wholesale.
+
+## Credits and acknowledgements
+
+COOKD MENU is a derivative work. Original authors and upstream projects retain their respective copyrights:
+
+- [Nova Menu — HZMGTX](https://github.com/HZMGTX/Nova)
+- [Poison Menu — Poison Software](https://github.com/heycanihavethis/Poison)
+- ii's Stupid Menu — upstream project acknowledged by Nova/Poison
+
+The names, logos, and artwork of upstream projects remain the property of their respective owners. COOKD branding does not claim ownership of upstream work.
+
+## Privacy and network connections
+
+This fork inherits network-connected features from Nova. The upstream project documents requests to `menu.management`, `text.pollinations.ai` (when its AI Assistant feature is enabled), `lazypy.ro` for text-to-speech voices, a Supabase WebSocket relay for friend/administrative features, and the Nova Console asset repository. Review the upstream [README](https://github.com/HZMGTX/Nova#readme) before enabling network-connected features. Do not enter passwords, tokens, or other secrets into menu fields.
+
+## License
+
+This project is distributed under **GPL-3.0-or-later**. If you redistribute modified versions, comply with the license, preserve required notices, and provide corresponding source under the same license. See [LICENSE](LICENSE) and the [GNU GPL v3.0](https://www.gnu.org/licenses/gpl-3.0.html).
 
 ---
 
-<p align="center">
-	<a href="https://github.com/HZMGTX/Nova/releases"><img src="https://img.shields.io/github/v/release/HZMGTX/Nova?label=version&style=for-the-badge"></a>
-	<a href="https://github.com/HZMGTX/Nova/releases/latest"><img src="https://img.shields.io/github/downloads/HZMGTX/Nova/latest?style=for-the-badge"></a>
-	<a href="https://discord.gg/EFTCVQe8Gx"><img src="https://img.shields.io/badge/discord-join-blueviolet?style=for-the-badge&logo=discord"></a>
-</p>
-
----
-
-# Nova Menu  
-<sub>Maintained by [HZMGTX](https://github.com/HZMGTX). Built on [Poison Menu](https://github.com/heycanihavethis/Poison) (formerly Seralyth Menu), itself forked from ii's Stupid Menu.</sub>
-
-Nova Menu is a **feature-packed** mod menu for Gorilla Tag, built by the community, for the community. Whether you just want mods, are a developer, or anything inbetween, this menu has you covered. Designed to be **as useful as possible**, it includes a variety of features and options that let you customize your modding experience to your heart’s content.  
-
-<details>
-  <summary><b>💡 Why open-source?</b></summary>
-	
-Great question. The modding community used to be about **sharing, learning, and improving** together. But nowadays, everything’s locked behind **paywalls and obfuscation**. That’s not how it should be.  
-
-By making this menu open-source, I'm giving **everyone** the opportunity to:  
-- Learn how mod menus work 
-- Experiment with new ideas  
-- Contribute to the Gorilla Tag modding scene  
-- ⭐ **Keep modding free and accessible**  
-
-Let's bring back the collaboration of modding. No paywalls, no secrets, no malware, just good mods.  
-
-</details>
-
-<details>
-  <summary><b>❓ Can I use your code?</b></summary>
-	
-**Of course!** But there’s a catch: you gotta play fair. **[GPL-3.0 License](https://www.gnu.org/licenses/gpl-3.0.html) rules apply**, which means that if you use my code:  
-- Your project **must** also be open-source.  
-- Give credit where it's due.
-- No shady stuff.
-- **[Follow the license.](https://www.gnu.org/licenses/gpl-3.0.html)**
-
-</details>
-
-<details>
-  <summary><b>💾 Installation</b></summary>
-	
-1. **Download** the latest release **[here](https://github.com/HZMGTX/Nova/releases/latest)**
-2. **Drag & Drop** `Nova Menu.dll` into your plugins folder  
-3. **Launch** Gorilla Tag and enjoy!
-
-**🧱 From Source Code (for developers!)**
-
-1. Download the source code **[here](https://github.com/HZMGTX/Nova/releases/latest)**
-2. Edit `Directory.Build.props` and update `<GamePath>` if your Gorilla Tag is in a custom spot
-3. Build the project with `Ctrl + Shift + B`<Br>
-✅ The DLL will automatically go into your Gorilla Tag plugins folder
-
-</details>
-
----
-
-<details>
-  <summary><b>🎛️ System Compatibility</b></summary>
-	
-| Operating System | Menu | Fonts | Images | Sounds | Videos |
-|------------------|------|--------|--------|--------|--------|
-|<img src="Resources/GitHub/windows-10.png" height=20px> Windows 10|✅|✅|✅|✅|✅|
-|<img src="Resources/GitHub/windows-11.png" height=20px> Windows 11|✅|✅|✅|✅|✅|
-|<img src="Resources/GitHub/macos.png" height=20px> Mac OS|✅|✅|✅|✅|❌|
-|<img src="Resources/GitHub/linux.png" height=20px> Linux|✅|✅|✅|✅|❌|
-
-> ✅ Works as intended ; ⚠️ Semi functional ; ❌ Does not work ; ❓ Untested
-
-</details>
-
-<details>
-  <summary><b>🔗 Headset Compatibility</b></summary>
-	
-| Headset | Menu | Mods |
-|---------|------|------|
-|Rift|✅|✅|
-|Rift S|✅|✅|
-|Oculus Go|⚠️|❌|
-|Quest 1|✅|✅|
-|Quest 2|✅|✅|
-|Quest Pro|✅|✅|
-|Quest 3/3s|✅|✅|
-|Pico 4/Pro|✅|✅|
-|Pico 4 Ultra Pro|✅|⚠️|
-|Valve Index|✅|✅|
-|HTC VIVE/Pro|✅|⚠️|
-|HP Reverb G1/G2|✅|⚠️|
-
-> ✅ Fully functional ; ⚠️ Limited functionality ; ❌ Not functionable ; ❓ Untested
-
-</details>
-
-<details>
-  <summary><b>🗣️ Contact Information</b></summary>
-	
-Join our [Discord](https://discord.gg/EFTCVQe8Gx)!
-
-</details>
-
-<details open>
-  <summary><b>💖 Support</b></summary>
-	
-If you wish to support us, here are some of the ways you can!
-
-Donation links have not been set up yet. *(Maintainer: add your own here.)*
-
-</details>
-
-> [!NOTE] 
-> This product is not affiliated with Gorilla Tag or Another Axiom LLC and is not endorsed or otherwise sponsored by Another Axiom LLC. Portions of the materials contained herein are property of Another Axiom LLC. © 2026 Another Axiom LLC.<br>
-> Menu sends requests to https://www.menu.management for telemetry, administrative, friend and TTS (text to speech) purposes.<br>
-> Menu sends requests to https://text.pollinations.ai for the mod **AI Assistant**. (when enabled)<br>
-> Menu sends requests to https://lazypy.ro for many TTS voices.<br>
-> Menu connects to wss://vbvbekoikimuvhqfzolt.supabase.co (the menu.management relay) for friend system and administrative purposes.<br>
-> Menu downloads Console assets from https://github.com/HZMGTX/Console.<br>
-> Questions about how this data is used go to [GitHub issues](https://github.com/HZMGTX/Nova/issues).<br>
-> The donate, search, star and speak symbols are provided from [Icons8](https://icons8.com).
-
-> Nova Menu  README.md<br>
-> A community driven mod menu for Gorilla Tag with over 1000+ mods
->
-> Copyright (C) 2026  Poison Software
-> Copyright (C) 2026  HZMGTX
-> https://github.com/HZMGTX/Nova
->
-> Modified from Poison Menu (formerly Seralyth Menu)
-> https://github.com/heycanihavethis/Poison
-> 
-> This program is free software: you can redistribute it and/or modify
-> it under the terms of the GNU General Public License as published by
-> the Free Software Foundation, either version 3 of the License, or
-> (at your option) any later version.
-> 
-> This program is distributed in the hope that it will be useful,
-> but WITHOUT ANY WARRANTY; without even the implied warranty of
-> MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-> GNU General Public License for more details.
-> 
-> You should have received a copy of the GNU General Public License
-> along with this program.  If not, see <https://www.gnu.org/licenses>.
-
-> This product is not affiliated with Another Axiom Inc. or its videogames Gorilla Tag and Orion Drift and is not endorsed or otherwise sponsored by Another Axiom. Portions of the materials contained herein are property of Another Axiom. ©2021 Another Axiom Inc.
-
-> The names "Poison", "Poison Software", "Seralyth" and "Seralyth Software", and their logos, artwork and branding, belong to their owners, are not covered by this license, and are not used by Nova. Nova's own artwork is in `Resources/GitHub` and `Resources/Client/icon.png`.
+*COOKD MENU is an independent community project and is not affiliated with Gorilla Tag or Another Axiom LLC. Portions of the materials contained in the upstream project are property of their respective owners. © Another Axiom LLC.*
