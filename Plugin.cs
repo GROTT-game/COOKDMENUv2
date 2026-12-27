@@ -35,7 +35,7 @@ namespace Nova
         // Don't merge these methods, it just doesn't work
         public static void Inject()
         {
-            var go = new GameObject("Nova");
+            var go = new GameObject("COOKD");
             go.AddComponent<Injector>();
         }
 
