@@ -1025,31 +1025,17 @@ namespace Nova.Menu
 
         private void DrawBrand(Rect rect)
         {
-            Texture2D logo = customWatermark ?? watermarkImage;
-            if (!disableWatermark && logo != null)
-            {
-                // Any change of accent re-tints the logo, not just a change in saturation, and a
-                // logo that can't be recoloured is tried again every few seconds, not every frame.
-                bool accentChanged = Mathf.Abs(logoRecolorAccent.r - accent.r) + Mathf.Abs(logoRecolorAccent.g - accent.g) + Mathf.Abs(logoRecolorAccent.b - accent.b) > 0.02f;
-                bool due = Time.unscaledTime - logoRecolorAt > (logoRecolorFailed ? 5f : 0.12f);
-                if (due && (logoRecolor == null || logoRecolorSource != logo || accentChanged))
-                {
-                    logoRecolorAt = Time.unscaledTime;
-                    Texture2D recolored = RecolorLogo(logo, accent);
-                    logoRecolorFailed = recolored == null;
-                    if (recolored != null)
-                    {
-                        if (logoRecolor != null) Destroy(logoRecolor);
-                        logoRecolor = recolored;
-                        logoRecolorSource = logo;
-                        logoRecolorAccent = accent;
-                    }
-                }
-                TintTexture(new Rect(rect.x, rect.y + 1, 22, 22), logoRecolor != null ? logoRecolor : logo,
-                    logoRecolor != null ? Color.white : Color.Lerp(bright, accent, 0.6f));
-            }
-            Label(new Rect(rect.x + 30, rect.y - 1, 120, 20), "COOKD", titleStyle, bright);
-            Label(new Rect(rect.x + 30, rect.y + 16, 120, 14), "v" + PluginInfo.Version, smallStyle, muted);
+            // Original COOKD mark: a compact, geometric C built from rounded bars.
+            // It is drawn in the UI so it stays crisp at every headset resolution.
+            Rect mark = new Rect(rect.x, rect.y + 1, 23, 23);
+            Box(mark, Alpha(accent, 0.16f), 5);
+            Box(new Rect(mark.x + 5, mark.y + 4, 4, 15), accent, 2);
+            Box(new Rect(mark.x + 5, mark.y + 4, 13, 4), accent, 2);
+            Box(new Rect(mark.x + 5, mark.y + 15, 13, 4), accent, 2);
+            Box(new Rect(mark.x + 14, mark.y + 9, 4, 4), Color.Lerp(accent, bright, 0.35f), 2);
+
+            Label(new Rect(rect.x + 31, rect.y - 1, 128, 20), "COOKD", titleStyle, bright);
+            Label(new Rect(rect.x + 31, rect.y + 15, 128, 14), "MENU  /  v" + PluginInfo.Version, smallStyle, muted);
         }
 
         private void DrawLauncherBody(Panel panel, float w, float h)
@@ -1074,7 +1060,7 @@ namespace Nova.Menu
                 LauncherRow(panel, categories[i], PanelCategory, categories[i], i + 3);
             EndScroll();
 
-            if (TextButton(new Rect(8, h - 48, w - 16, 22), "WYVERN WARNING")) SetClassic(true);
+            if (TextButton(new Rect(8, h - 48, w - 16, 22), "EDIT LAYOUT")) TogglePanel(PanelLayout, null);
             float bw = (w - 16 - 8) / 3f;
             if (TextButton(new Rect(8, h - 22, bw, 18), "Controls")) TogglePanel(PanelControls, null);
             if (TextButton(new Rect(12 + bw, h - 22, bw, 18), "Console")) TogglePanel(PanelConsole, null);
