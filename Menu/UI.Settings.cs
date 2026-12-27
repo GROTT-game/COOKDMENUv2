@@ -25,7 +25,7 @@ namespace Nova.Menu
             public int joystick;
             public float cursorSpeed = 700;
             public string[] joyButtons = { "trigger", "button2", "button3", "button8", "button4", "button5" };
-            public bool syncTheme = true;
+            public bool syncTheme = false;
             public float scale = 1;
             public float rounding = 1;
             public bool effects = true;

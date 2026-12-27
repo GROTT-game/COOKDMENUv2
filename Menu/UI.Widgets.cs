@@ -116,10 +116,10 @@ namespace Nova.Menu
 
         private void UpdateTheme()
         {
-            Color baseColor = new Color(0.055f, 0.066f, 0.09f, backgroundBaseAlpha);
-            Color button = new Color(0.086f, 0.1f, 0.14f, panelBaseAlpha);
-            Color highlight = new Color32(158, 139, 255, 255);
-            Color text = new Color32(235, 237, 245, 255);
+            Color baseColor = new Color(0.025f, 0.045f, 0.075f, backgroundBaseAlpha);
+            Color button = new Color(0.055f, 0.085f, 0.13f, panelBaseAlpha);
+            Color highlight = new Color32(48, 145, 255, 255);
+            Color text = new Color32(236, 244, 255, 255);
             if (options.syncTheme)
             {
                 baseColor = Darken(ThemeColor(menuBackgroundColor), 0.1f);

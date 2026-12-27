@@ -9,10 +9,10 @@ namespace Nova.Menu
     public partial class UI
     {
         private static readonly string[] tabNames = { "Modules", "Config", "Main Settings", "Quality Settings", "Input" };
-        private static readonly Color textColor = new Color32(224, 224, 224, 255);
-        private static readonly Color dimColor = new Color32(146, 146, 146, 255);
-        private static readonly Color cardColor = new Color32(13, 13, 13, 255);
-        private static readonly Color lineColor = new Color32(43, 43, 43, 255);
+        private static readonly Color textColor = new Color32(236, 244, 255, 255);
+        private static readonly Color dimColor = new Color32(142, 164, 188, 255);
+        private static readonly Color cardColor = new Color32(9, 18, 32, 255);
+        private static readonly Color lineColor = new Color32(36, 63, 91, 255);
         private const float SidebarWidth = 140;
         private const float ContentLeft = 168;
         private const float TabStep = 134;
@@ -220,7 +220,7 @@ namespace Nova.Menu
             const float left = ContentLeft;
             Fill(new Rect(0, 0, width, height), Color.black, 2);
             Fill(new Rect(0, 0, rail, height), cardColor, 2);
-            FitLabel(new Rect(8, 14, rail - 16, 26), "Nova", headingStyle, textColor);
+            FitLabel(new Rect(8, 14, rail - 16, 26), "COOKD", headingStyle, textColor);
             FitLabel(new Rect(8, 40, rail - 16, 22), "v" + PluginInfo.Version, versionStyle, textColor);
 
             bool enabled = GUI.enabled;

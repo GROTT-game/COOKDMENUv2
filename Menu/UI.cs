@@ -49,12 +49,12 @@ namespace Nova.Menu
 
         private const float backgroundBaseAlpha = 1f;
         private const float panelBaseAlpha = 1f;
-        private Color background = new Color(0.055f, 0.066f, 0.09f, backgroundBaseAlpha);
-        private Color panel = new Color(0.086f, 0.1f, 0.14f, panelBaseAlpha);
-        private Color border = new Color32(43, 47, 60, 255);
-        private Color accent = new Color32(158, 139, 255, 255);
-        private Color bright = new Color32(235, 237, 245, 255);
-        private Color muted = new Color32(144, 151, 169, 255);
+        private Color background = new Color(0.025f, 0.045f, 0.075f, backgroundBaseAlpha);
+        private Color panel = new Color(0.055f, 0.085f, 0.13f, panelBaseAlpha);
+        private Color border = new Color32(36, 63, 91, 255);
+        private Color accent = new Color32(48, 145, 255, 255);
+        private Color bright = new Color32(236, 244, 255, 255);
+        private Color muted = new Color32(142, 164, 188, 255);
         private static readonly Regex tags = new Regex("<[^>]*>", RegexOptions.Compiled);
 
         internal Color BackgroundColor => background;
@@ -397,7 +397,7 @@ namespace Nova.Menu
         {
             switch (kind)
             {
-                case PanelLauncher: return "Nova";
+                case PanelLauncher: return "COOKD";
                 case PanelCategory: return category;
                 case PanelFavorites: return "Favorites";
                 case PanelActive: return "Active";
@@ -1025,31 +1025,17 @@ namespace Nova.Menu
 
         private void DrawBrand(Rect rect)
         {
-            Texture2D logo = customWatermark ?? watermarkImage;
-            if (!disableWatermark && logo != null)
-            {
-                // Any change of accent re-tints the logo, not just a change in saturation, and a
-                // logo that can't be recoloured is tried again every few seconds, not every frame.
-                bool accentChanged = Mathf.Abs(logoRecolorAccent.r - accent.r) + Mathf.Abs(logoRecolorAccent.g - accent.g) + Mathf.Abs(logoRecolorAccent.b - accent.b) > 0.02f;
-                bool due = Time.unscaledTime - logoRecolorAt > (logoRecolorFailed ? 5f : 0.12f);
-                if (due && (logoRecolor == null || logoRecolorSource != logo || accentChanged))
-                {
-                    logoRecolorAt = Time.unscaledTime;
-                    Texture2D recolored = RecolorLogo(logo, accent);
-                    logoRecolorFailed = recolored == null;
-                    if (recolored != null)
-                    {
-                        if (logoRecolor != null) Destroy(logoRecolor);
-                        logoRecolor = recolored;
-                        logoRecolorSource = logo;
-                        logoRecolorAccent = accent;
-                    }
-                }
-                TintTexture(new Rect(rect.x, rect.y + 1, 22, 22), logoRecolor != null ? logoRecolor : logo,
-                    logoRecolor != null ? Color.white : Color.Lerp(bright, accent, 0.6f));
-            }
-            Label(new Rect(rect.x + 30, rect.y - 1, 120, 20), "Nova", titleStyle, bright);
-            Label(new Rect(rect.x + 30, rect.y + 16, 120, 14), "v" + PluginInfo.Version, smallStyle, muted);
+            // Original COOKD mark: a compact, geometric C built from rounded bars.
+            // It is drawn in the UI so it stays crisp at every headset resolution.
+            Rect mark = new Rect(rect.x, rect.y + 1, 23, 23);
+            Box(mark, Alpha(accent, 0.16f), 5);
+            Box(new Rect(mark.x + 5, mark.y + 4, 4, 15), accent, 2);
+            Box(new Rect(mark.x + 5, mark.y + 4, 13, 4), accent, 2);
+            Box(new Rect(mark.x + 5, mark.y + 15, 13, 4), accent, 2);
+            Box(new Rect(mark.x + 14, mark.y + 9, 4, 4), Color.Lerp(accent, bright, 0.35f), 2);
+
+            Label(new Rect(rect.x + 31, rect.y - 1, 128, 20), "COOKD", titleStyle, bright);
+            Label(new Rect(rect.x + 31, rect.y + 15, 128, 14), "MENU  /  v" + PluginInfo.Version, smallStyle, muted);
         }
 
         private void DrawLauncherBody(Panel panel, float w, float h)
@@ -1074,7 +1060,7 @@ namespace Nova.Menu
                 LauncherRow(panel, categories[i], PanelCategory, categories[i], i + 3);
             EndScroll();
 
-            if (TextButton(new Rect(8, h - 48, w - 16, 22), "WYVERN WARNING")) SetClassic(true);
+            if (TextButton(new Rect(8, h - 48, w - 16, 22), "EDIT LAYOUT")) TogglePanel(PanelLayout, null);
             float bw = (w - 16 - 8) / 3f;
             if (TextButton(new Rect(8, h - 22, bw, 18), "Controls")) TogglePanel(PanelControls, null);
             if (TextButton(new Rect(12 + bw, h - 22, bw, 18), "Console")) TogglePanel(PanelConsole, null);
@@ -1458,7 +1444,7 @@ namespace Nova.Menu
             Box(new Rect(sx - 260, sy - 165, 1080, 700), new Color(0, 0, 0, 0.6f), 0);
             Box(new Rect(sx, sy, 560, 365), border, 8);
             Box(new Rect(sx + 1, sy + 1, 558, 363), panel, 7);
-            Label(new Rect(sx + 26, sy + 22, 490, 28), "Nova", titleStyle);
+            Label(new Rect(sx + 26, sy + 22, 490, 28), "COOKD", titleStyle);
             if (!ReferenceEquals(prompt.Message, promptMessageSource))
             {
                 promptMessageSource = prompt.Message;
@@ -1707,7 +1693,7 @@ namespace Nova.Menu
             status = text;
             statusUntil = Time.unscaledTime + 5;
             motions.Remove(new MotionKey("status"));
-            NotificationManager.SendNotification("<color=grey>[</color><color=#" + ColorUtility.ToHtmlStringRGB(accent) + ">Nova</color><color=grey>]</color> " + text);
+            NotificationManager.SendNotification("<color=grey>[</color><color=#" + ColorUtility.ToHtmlStringRGB(accent) + ">COOKD</color><color=grey>]</color> " + text);
         }
 
         public void DebugPrint(string text)

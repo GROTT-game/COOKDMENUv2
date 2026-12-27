@@ -27,7 +27,7 @@
 using MelonLoader;
 using Nova.Managers;
 
-[assembly: MelonInfo(typeof(Nova.PluginMelonLoader), Nova.PluginInfo.Name, Nova.PluginInfo.Version, "Nova")]
+[assembly: MelonInfo(typeof(Nova.PluginMelonLoader), Nova.PluginInfo.Name, Nova.PluginInfo.Version, "COOKD")]
 [assembly: MelonOptionalDependencies("BepInEx")]
 namespace Nova
 {
