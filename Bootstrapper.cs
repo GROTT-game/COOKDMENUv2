@@ -85,7 +85,7 @@ namespace Nova
         private static void LoadMenu()
         {
             PatchHandler.PatchAll();
-            Loader = new GameObject("Nova_Loader");
+            Loader = new GameObject("COOKD_Loader");
             CoroutineManager coroutineManager = Loader.AddComponent<CoroutineManager>();
             Loader.AddComponent<NotificationManager>();
             Loader.AddComponent<CustomBoardManager>();
