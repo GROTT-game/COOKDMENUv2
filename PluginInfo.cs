@@ -35,9 +35,9 @@ namespace Nova
 
         public const string BaseDirectory =
 #if LEGAL || LEGAL_DEBUG
-            "NovaMenu/Legal";
+            "COOKDMENU/Legal";
 #else
-            "NovaMenu";
+            "COOKDMENU";
 #endif
         public const string ClientResourcePath = "NovaMenu.Resources.Client";
         public const string ServerResourcePath = "https://raw.githubusercontent.com/HZMGTX/Nova/master/Resources/Server";
