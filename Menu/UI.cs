@@ -49,12 +49,12 @@ namespace Nova.Menu
 
         private const float backgroundBaseAlpha = 1f;
         private const float panelBaseAlpha = 1f;
-        private Color background = new Color(0.055f, 0.066f, 0.09f, backgroundBaseAlpha);
-        private Color panel = new Color(0.086f, 0.1f, 0.14f, panelBaseAlpha);
-        private Color border = new Color32(43, 47, 60, 255);
-        private Color accent = new Color32(158, 139, 255, 255);
-        private Color bright = new Color32(235, 237, 245, 255);
-        private Color muted = new Color32(144, 151, 169, 255);
+        private Color background = new Color(0.025f, 0.045f, 0.075f, backgroundBaseAlpha);
+        private Color panel = new Color(0.055f, 0.085f, 0.13f, panelBaseAlpha);
+        private Color border = new Color32(36, 63, 91, 255);
+        private Color accent = new Color32(48, 145, 255, 255);
+        private Color bright = new Color32(236, 244, 255, 255);
+        private Color muted = new Color32(142, 164, 188, 255);
         private static readonly Regex tags = new Regex("<[^>]*>", RegexOptions.Compiled);
 
         internal Color BackgroundColor => background;
@@ -397,7 +397,7 @@ namespace Nova.Menu
         {
             switch (kind)
             {
-                case PanelLauncher: return "Nova";
+                case PanelLauncher: return "COOKD";
                 case PanelCategory: return category;
                 case PanelFavorites: return "Favorites";
                 case PanelActive: return "Active";
@@ -1048,7 +1048,7 @@ namespace Nova.Menu
                 TintTexture(new Rect(rect.x, rect.y + 1, 22, 22), logoRecolor != null ? logoRecolor : logo,
                     logoRecolor != null ? Color.white : Color.Lerp(bright, accent, 0.6f));
             }
-            Label(new Rect(rect.x + 30, rect.y - 1, 120, 20), "Nova", titleStyle, bright);
+            Label(new Rect(rect.x + 30, rect.y - 1, 120, 20), "COOKD", titleStyle, bright);
             Label(new Rect(rect.x + 30, rect.y + 16, 120, 14), "v" + PluginInfo.Version, smallStyle, muted);
         }
 
@@ -1458,7 +1458,7 @@ namespace Nova.Menu
             Box(new Rect(sx - 260, sy - 165, 1080, 700), new Color(0, 0, 0, 0.6f), 0);
             Box(new Rect(sx, sy, 560, 365), border, 8);
             Box(new Rect(sx + 1, sy + 1, 558, 363), panel, 7);
-            Label(new Rect(sx + 26, sy + 22, 490, 28), "Nova", titleStyle);
+            Label(new Rect(sx + 26, sy + 22, 490, 28), "COOKD", titleStyle);
             if (!ReferenceEquals(prompt.Message, promptMessageSource))
             {
                 promptMessageSource = prompt.Message;
@@ -1707,7 +1707,7 @@ namespace Nova.Menu
             status = text;
             statusUntil = Time.unscaledTime + 5;
             motions.Remove(new MotionKey("status"));
-            NotificationManager.SendNotification("<color=grey>[</color><color=#" + ColorUtility.ToHtmlStringRGB(accent) + ">Nova</color><color=grey>]</color> " + text);
+            NotificationManager.SendNotification("<color=grey>[</color><color=#" + ColorUtility.ToHtmlStringRGB(accent) + ">COOKD</color><color=grey>]</color> " + text);
         }
 
         public void DebugPrint(string text)
