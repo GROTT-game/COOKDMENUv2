@@ -27,9 +27,9 @@ namespace Nova
 {
     public class PluginInfo
     {
-        public const string GUID = "org.nova.gorillatag.novamenu";
-        public const string Name = "Nova Menu";
-        public const string Description = "Community powered mod menu for Gorilla Tag.";
+        public const string GUID = "org.cookd.gorillatag.menu";
+        public const string Name = "COOKD MENU";
+        public const string Description = "Community-powered Gorilla Tag mod menu forked from Nova Menu.";
         public const string BuildTimestamp = "2026-10-08T07:12:10Z";
         public const string Version = "5.1.3";
 
